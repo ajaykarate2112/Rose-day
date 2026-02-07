@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day Laddu maa 🌹</title>
+<style>
+body, html {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #6a0dad; /* Purple theme */
+  color: white;
+}
+.page {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top:0; left:0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 1s ease;
+}
+.hidden {
+  display: none;
+}
+h1 {
+  font-size: 36px;
+  margin: 20px;
+  text-align: center;
+}
+p {
+  font-size: 22px;
+  text-align: center;
+  margin: 20px;
+}
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  background: #ff33aa;
+  color: white;
+  cursor: pointer;
+  margin-top: 30px;
+  transition: transform 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+.rose {
+  font-size: 120px;
+  animation: float 2s infinite;
+}
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+  100% {transform: translateY(0);}
+}
+/* Hearts animation */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: floatHeart 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes floatHeart {
+  0% {transform: translateY(0) rotate(0deg); opacity:1;}
+  100% {transform: translateY(-600px) rotate(360deg); opacity:0;}
+}
+/* Petals animation */
+.petal {
+  position: absolute;
+  font-size: 24px;
+  color: #ff99cc;
+  animation: fall 7s linear infinite;
+  pointer-events: none;
+}
+@keyframes fall {
+  0% {top: -50px; opacity:1;}
+  100% {top: 100vh; opacity:0;}
+}
+.footer {
+  margin-top: 40px;
+  font-size: 16px;
+  opacity: 0.8;
+}
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page" id="page1">
+  <div class="rose">🌹</div>
+  <h1>Happy Rose Day<br>Laddu maa ❤️</h1>
+  <button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- Page 2 -->
+<div class="page hidden" id="page2">
+  <p>Laddu maa, nama long distance la irunthalum<br>en manasu un kooda tha iruku ❤️<br>You're my rose 🌹</p>
+  <button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- Page 3: Love Question -->
+<div class="page hidden" id="page3">
+  <p>Do you love me? 💖</p>
+  <button onclick="loveAnswer(true)">Yes</button>
+  <button onclick="loveAnswer(false)">No</button>
+  <div id="response" style="margin-top:20px; font-size:22px;"></div>
+  <div class="footer" id="finalFooter" style="display:none;">From: Ur Aju 💌</div>
+</div>
+
+<script>
+// Page navigation
+function nextPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page'+n).classList.remove('hidden');
+}
+
+// Love question logic
+function loveAnswer(ans) {
+  createHeart();
+  if(ans) {
+    document.getElementById('response').innerText = "Ohh Laddu maa love u moreeee 😭🫶💗";
+  } else {
+    document.getElementById('response').innerText = "Ohh Laddu maa but I still love u forever 🥺🤌💗";
+  }
+  document.getElementById('finalFooter').style.display = 'block';
+}
+
+// Heart and petal animations
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.fontSize = (15 + Math.random()*30) + 'px';
+  heart.innerText = '❤️';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+
+  const petal = document.createElement('div');
+  petal.className = 'petal';
+  petal.style.left = Math.random() * window.innerWidth + 'px';
+  petal.style.fontSize = (10 + Math.random()*20) + 'px';
+  petal.innerText = '🌹';
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 7000);
+}
+</script>
+
+</body>
+</html>
